@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from 'react';
-import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CartIcon, CloseIcon, MenuIcon, PotteryLogoIcon } from './icons';
 import MiniCartDropdown from './MiniCartDropdown';
@@ -156,16 +155,14 @@ export default function Header({
               )}
             </button>
 
-            {isCartOpen &&
-              createPortal(
-                <MiniCartDropdown
-                  dropdownRef={dropdownRef}
-                  items={cartItems}
-                  onRemove={onRemoveItem}
-                  onClose={onCloseCart}
-                />,
-                document.body
-              )}
+            {isCartOpen && (
+              <MiniCartDropdown
+                dropdownRef={dropdownRef}
+                items={cartItems}
+                onRemove={onRemoveItem}
+                onClose={onCloseCart}
+              />
+            )}
           </div>
 
           {/* زر انضم كحرفي */}

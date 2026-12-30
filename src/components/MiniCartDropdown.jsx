@@ -17,7 +17,7 @@ export default function MiniCartDropdown({
       ref={dropdownRef}
       role="dialog"
       aria-label="معاينة سلة التسوق"
-      className="animate-dropdown-enter fixed top-[70px] right-[12px] left-auto w-[min(360px,calc(100vw-24px))] max-[640px]:left-[12px] max-[640px]:right-[12px] max-[640px]:w-auto max-h-[70vh] overflow-y-auto z-[9999] bg-surface-container-low rounded-lg shadow-[0_18px_40px_-8px_rgba(120,53,15,0.22)] border border-outline-variant/70"
+      className="animate-dropdown-enter fixed top-[70px] right-[12px] left-[12px] w-auto min-[641px]:absolute min-[641px]:top-[calc(100%+12px)] min-[641px]:left-0 min-[641px]:right-auto min-[641px]:w-[360px] max-h-[70vh] overflow-y-auto z-[9999] bg-surface-container-low rounded-lg shadow-[0_18px_40px_-8px_rgba(120,53,15,0.22)] border border-outline-variant/70"
     >
       {/* رأس القائمة */}
       <div className="px-gutter-md py-gutter-sm border-b border-outline-variant/50 bg-surface-container/60 flex items-center justify-between">
