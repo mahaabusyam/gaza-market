@@ -1,4 +1,5 @@
 import { useLocation, useNavigate } from 'react-router-dom';
+import useScrollReveal from '../hooks/useScrollReveal';
 import { PotteryLogoIcon } from './icons';
 
 const quickLinks = [
@@ -9,6 +10,7 @@ const quickLinks = [
 ];
 
 export default function Footer() {
+  const [footerRef, isVisible] = useScrollReveal({ threshold: 0.08 });
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -30,7 +32,13 @@ export default function Footer() {
   };
 
   return (
-    <footer id="join-artisan" className="bg-dark-brown text-on-dark-brown">
+    <footer
+      id="join-artisan"
+      ref={footerRef}
+      className={`bg-dark-brown text-on-dark-brown reveal-section ${
+        isVisible ? 'is-visible' : ''
+      }`}
+    >
       <div className="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-section-lg">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl md:gap-section-sm text-start">
           {/* العمود الأول: نبذة عن سوق غزة */}
