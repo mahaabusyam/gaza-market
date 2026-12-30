@@ -1,7 +1,12 @@
 import { CraftIcon, TrashIcon } from './icons';
 
 // قائمة السلة المصغرة (تظهر أسفل أيقونة السلة في الهيدر)
-export default function MiniCartDropdown({ items, onRemove, onClose }) {
+export default function MiniCartDropdown({
+  items,
+  onRemove,
+  onClose,
+  dropdownRef,
+}) {
   const totalPrice = items.reduce(
     (sum, item) => sum + item.product.price * item.quantity,
     0
@@ -9,9 +14,10 @@ export default function MiniCartDropdown({ items, onRemove, onClose }) {
 
   return (
     <div
+      ref={dropdownRef}
       role="dialog"
       aria-label="معاينة سلة التسوق"
-      className="animate-dropdown-enter absolute end-0 top-full mt-2 z-50 w-[min(calc(100vw-2rem),360px)] bg-surface-container-low rounded-lg shadow-warm-lg border border-outline-variant/70 overflow-hidden"
+      className="animate-dropdown-enter fixed top-[70px] right-[12px] left-auto w-[min(360px,calc(100vw-24px))] max-[640px]:left-[12px] max-[640px]:right-[12px] max-[640px]:w-auto max-h-[70vh] overflow-y-auto z-[9999] bg-surface-container-low rounded-lg shadow-[0_18px_40px_-8px_rgba(120,53,15,0.22)] border border-outline-variant/70"
     >
       {/* رأس القائمة */}
       <div className="px-gutter-md py-gutter-sm border-b border-outline-variant/50 bg-surface-container/60 flex items-center justify-between">

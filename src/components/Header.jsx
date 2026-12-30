@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { CartIcon, CloseIcon, MenuIcon, PotteryLogoIcon } from './icons';
 import MiniCartDropdown from './MiniCartDropdown';
@@ -23,6 +24,7 @@ export default function Header({
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const cartContainerRef = useRef(null);
+  const dropdownRef = useRef(null);
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -38,10 +40,12 @@ export default function Header({
     }
 
     const handleOutsideClick = (event) => {
-      if (
+      const clickedButton =
         cartContainerRef.current &&
-        !cartContainerRef.current.contains(event.target)
-      ) {
+        cartContainerRef.current.contains(event.target);
+      const clickedDropdown =
+        dropdownRef.current && dropdownRef.current.contains(event.target);
+      if (!clickedButton && !clickedDropdown) {
         onCloseCart();
       }
     };
@@ -152,13 +156,16 @@ export default function Header({
               )}
             </button>
 
-            {isCartOpen && (
-              <MiniCartDropdown
-                items={cartItems}
-                onRemove={onRemoveItem}
-                onClose={onCloseCart}
-              />
-            )}
+            {isCartOpen &&
+              createPortal(
+                <MiniCartDropdown
+                  dropdownRef={dropdownRef}
+                  items={cartItems}
+                  onRemove={onRemoveItem}
+                  onClose={onCloseCart}
+                />,
+                document.body
+              )}
           </div>
 
           {/* زر انضم كحرفي */}
