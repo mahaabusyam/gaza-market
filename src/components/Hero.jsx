@@ -1,4 +1,4 @@
-import heroImage from '../assets/images/gaza_handicrafts_hero_1798702981240.jpg';
+import heroImage from '../assets/images/gaza_handicrafts_hero_1798702981240.webp';
 
 export default function Hero() {
   const scrollToSection = (event, id) => {

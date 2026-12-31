@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import ArtisansSection from './components/ArtisansSection';
 import CartToast from './components/CartToast';
@@ -8,12 +8,24 @@ import Hero from './components/Hero';
 import ProductsSection from './components/ProductsSection';
 import WhyUs from './components/WhyUs';
 import { artisans, products } from './data/market';
-import AdminDashboard from './pages/AdminDashboard';
-import ArtisanDashboard from './pages/ArtisanDashboard';
 import ArtisanShop from './pages/ArtisanShop';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 import JoinArtisanPage from './pages/JoinArtisanPage';
+
+const AdminDashboard = lazy(() => import('./pages/AdminDashboard'));
+const ArtisanDashboard = lazy(() => import('./pages/ArtisanDashboard'));
+
+function DashboardLoader() {
+  return (
+    <div dir="rtl" className="min-h-screen bg-[#FFF7ED] flex items-center justify-center p-6">
+      <div className="flex flex-col items-center gap-3">
+        <img src="/logo.png" alt="سوق غزة" className="h-[56px] w-auto object-contain animate-pulse" />
+        <span className="font-label text-label-md text-[#78350F]">جاري التحميل...</span>
+      </div>
+    </div>
+  );
+}
 
 const CART_STORAGE_KEY = 'gaza_market_cart_v2';
 
@@ -214,19 +226,23 @@ function AppContent({
 
   if (isAdminRoute) {
     return (
-      <Routes>
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
-      </Routes>
+      <Suspense fallback={<DashboardLoader />}>
+        <Routes>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
+        </Routes>
+      </Suspense>
     );
   }
 
   if (isArtisanDashboardRoute) {
     return (
-      <Routes>
-        <Route path="/artisan" element={<ArtisanDashboard />} />
-        <Route path="/artisan/" element={<ArtisanDashboard />} />
-      </Routes>
+      <Suspense fallback={<DashboardLoader />}>
+        <Routes>
+          <Route path="/artisan" element={<ArtisanDashboard />} />
+          <Route path="/artisan/" element={<ArtisanDashboard />} />
+        </Routes>
+      </Suspense>
     );
   }
 

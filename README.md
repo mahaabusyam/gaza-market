@@ -30,10 +30,10 @@
     <a href="https://gaza-market-omega.vercel.app/"><strong>🌐 المعاينة الحية (Live Demo)</strong></a> •
     <a href="#-نظرة-عامة--overview">نظرة عامة</a> •
     <a href="#-المميزات--features">المميزات</a> •
-    <a href="#-معرض-المشروع--showcase">المعرض</a> •
+    <a href="#-لقطات-الشاشة--screenshots">لقطات الشاشة</a> •
     <a href="#-التقنيات-المستخدمة--tech-stack">التقنيات</a> •
     <a href="#-التشغيل-المحلي--run-locally">التشغيل المحلي</a> •
-    <a href="#-الدخول-إلى-لوحات-التحكم--demo-access">دخول الديمو</a>
+    <a href="#-الدخول-إلى-لوحات-التحكم-التجريبية--demo-access">دخول الديمو</a>
   </p>
 
 </div>
@@ -117,15 +117,22 @@
 
 ---
 
-## 📸 معرض المشروع | Showcase
+## 📸 لقطات الشاشة | Screenshots
 
+### 🏠 الصفحة الرئيسية | Home Page
 <p align="center">
-  <img src="src/assets/images/gaza_handicrafts_hero_1798702981240.jpg" alt="سوق الحرف الغزاوية الأصيلة" width="100%" />
+  <img src="public/screenshots/home.webp" alt="الصفحة الرئيسية لمتجر سوق غزة" width="100%" />
 </p>
 
-| الفخار الغزاوي | التطريز الفلسطيني | خشب الزيتون | سلال القش |
-| :---: | :---: | :---: | :---: |
-| <img src="src/assets/images/gazan_pottery_vase_1798703323699.jpg" alt="مزهرية فخار غزاوية" width="180" /> | <img src="src/assets/images/tatreez_cushion_cover_1798703324442.jpg" alt="مخدة تطريز فلسطيني" width="180" /> | <img src="src/assets/images/olive_wood_cutting_board_1798703337859.jpg" alt="لوح تقطيع خشب زيتون" width="180" /> | <img src="src/assets/images/large_straw_basket_1798703337000.jpg" alt="سلة قش خوص كبيرة" width="180" /> |
+### 🛒 سلة التسوق | Cart Page
+<p align="center">
+  <img src="public/screenshots/cart.webp" alt="سلة التسوق في متجر سوق غزة" width="100%" />
+</p>
+
+### 🛠️ لوحة تحكم الإدارة | Admin Dashboard
+<p align="center">
+  <img src="public/screenshots/admin.webp" alt="لوحة تحكم الإدارة في سوق غزة" width="100%" />
+</p>
 
 ---
 
@@ -157,13 +164,14 @@ gaza-market/
 ├── vercel.json                       # إعادة توجيه المسارات لتطبيق SPA
 ├── vite.config.ts                    # إعدادات Vite
 ├── public/
-│   └── logo.png                      # الشعار الرسمي لسوق غزة
+│   ├── logo.png                      # الشعار الرسمي المضغوط (160px ~7KB)
+│   └── screenshots/                  # لقطات شاشة حقيقية (home, cart, admin بصيغة WebP)
 └── src/
     ├── main.jsx                      # نقطة تشغيل React
     ├── index.css                     # استيراد Tailwind v4 وحركات CSS المخصصة
-    ├── App.jsx                       # المسارات وإدارة حالة السلة والإشعارات
+    ├── App.jsx                       # المسارات وتحميل لوحات التحكم بـ React.lazy
     ├── assets/
-    │   └── images/                   # 22 صورة أصلية (بانر البداية + 21 صورة منتج)
+    │   └── images/                   # 22 صورة مضغوطة بصيغة WebP (الحد الأقصى 600px)
     ├── components/
     │   ├── Header.jsx                # الشريط العلوي والشعار وقائمة التنقل
     │   ├── Hero.jsx                  # قسم البداية بصورة الحرف الغزاوية الكاملة
@@ -279,7 +287,7 @@ gaza-market/
 
 | اللوحة | المسار | طريقة الدخول التجريبي |
 | :--- | :--- | :--- |
-| **لوحة تحكم الإدارة** | `/admin` | Demo login: use **`1234`** to explore Admin Demo |
+| **لوحة تحكم الإدارة** | `/admin` | اضغط زر **`دخول تجريبي - Demo Login`** للدخول الفوري إلى Admin Demo بدون كلمة مرور |
 | **لوحة تحكم الحرفي** | `/artisan` | تسجيل دخول تجريبي بأحد الأرقام: **`0599123401`** (فاطمة المصري) • **`0599123402`** (محمود أبو سليم) • **`0599123403`** (مرسم نادية وأخواتها) |
 | **متجر الحرفي العام** | `/artisan/:id` | مفتوح للجميع (مثال: `/artisan/1`، `/artisan/2`، `/artisan/3`) |
 

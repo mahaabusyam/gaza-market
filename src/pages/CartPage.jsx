@@ -8,9 +8,7 @@ import {
   PlusIcon,
   TrashIcon,
 } from '../components/icons';
-
-// رسوم التوصيل الثابتة بالشيكل
-const DELIVERY_FEE = 20;
+import { DELIVERY_FEE } from '../utils/storeData';
 
 export default function CartPage({ items, onUpdateQuantity, onRemove }) {
   useEffect(() => {

@@ -1,7 +1,8 @@
 import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import ProductCard from '../components/ProductCard';
-import { ArrowRightIcon, CraftIcon, LocationPinIcon, StarIcon } from '../components/icons';
+import { ArrowRightIcon, CraftIcon, LocationPinIcon, StarIcon, WhatsAppIcon } from '../components/icons';
+import { ADMIN_WHATSAPP_NUMBER } from '../utils/storeData';
 import { artisans, products } from '../data/market';
 
 // صفحة متجر الحرفي (مسار /artisan/:id)
@@ -82,9 +83,20 @@ export default function ArtisanShop({ onAdd }) {
           </div>
         </div>
 
-        <span className="inline-flex items-center px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-dark-brown font-label text-label-sm">
-          صفحة المتجر الكاملة قادمة قريباً
-        </span>
+        <div className="flex flex-wrap items-center gap-gutter-sm shrink-0">
+          <span className="inline-flex items-center px-gutter-md py-2 rounded-full bg-secondary-container text-dark-brown font-label text-label-sm">
+            {artisanProducts.length} منتجات متوفرة
+          </span>
+          <a
+            href={`https://wa.me/${ADMIN_WHATSAPP_NUMBER}?text=${encodeURIComponent(`مرحباً، أود الاستفسار عن منتجات ${artisan.name} في سوق غزة`)}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[#166534] text-white font-label text-label-sm hover:opacity-90 transition-opacity"
+          >
+            <WhatsAppIcon className="w-4 h-4" />
+            <span>استفسار واتساب</span>
+          </a>
+        </div>
       </div>
 
       {/* منتجات الحرفي المتوفرة */}

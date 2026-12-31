@@ -1,24 +1,24 @@
-import oliveOilImg from '../assets/images/olive_oil_bottle_1798701786824.jpg';
-import zaatarImg from '../assets/images/green_zaatar_spice_1798701788633.jpg';
-import honeyImg from '../assets/images/natural_honey_jar_1798701788561.jpg';
-import medjoolDatesImg from '../assets/images/medjool_dates_bowl_1798701788392.jpg';
-import tahiniImg from '../assets/images/sesame_tahini_jar_1798701788041.jpg';
-import greenOlivesImg from '../assets/images/pickled_green_olives_1798701788282.jpg';
-import nablusiSoapImg from '../assets/images/nablusi_olive_soap_1798701800686.jpg';
-import honeyOliveSoapImg from '../assets/images/honey_olive_soap_1798701799936.jpg';
-import aloeCreamImg from '../assets/images/aloe_moisturizer_cream_1798701801270.jpg';
-import maamoulImg from '../assets/images/maamoul_date_cookies_1798701801605.jpg';
-import sesameKaakImg from '../assets/images/sesame_kaak_cookies_1798701801954.jpg';
-import laundrySoapImg from '../assets/images/traditional_laundry_soap_1798701802477.jpg';
-import potteryVaseImg from '../assets/images/gazan_pottery_vase_1798703323699.jpg';
-import decoratedPlateImg from '../assets/images/decorated_pottery_plate_1798703324495.jpg';
-import coffeeCupsImg from '../assets/images/pottery_coffee_cups_1798703324588.jpg';
-import tatreezCushionImg from '../assets/images/tatreez_cushion_cover_1798703324442.jpg';
-import tatreezBagImg from '../assets/images/tatreez_embroidered_bag_1798703325410.jpg';
-import largeBasketImg from '../assets/images/large_straw_basket_1798703337000.jpg';
-import smallBasketsImg from '../assets/images/small_straw_baskets_set_1798703337033.jpg';
-import oliveSpoonsImg from '../assets/images/olive_wood_spoons_set_1798703337857.jpg';
-import oliveBoardImg from '../assets/images/olive_wood_cutting_board_1798703337859.jpg';
+import oliveOilImg from '../assets/images/olive_oil_bottle_1798701786824.webp';
+import zaatarImg from '../assets/images/green_zaatar_spice_1798701788633.webp';
+import honeyImg from '../assets/images/natural_honey_jar_1798701788561.webp';
+import medjoolDatesImg from '../assets/images/medjool_dates_bowl_1798701788392.webp';
+import tahiniImg from '../assets/images/sesame_tahini_jar_1798701788041.webp';
+import greenOlivesImg from '../assets/images/pickled_green_olives_1798701788282.webp';
+import nablusiSoapImg from '../assets/images/nablusi_olive_soap_1798701800686.webp';
+import honeyOliveSoapImg from '../assets/images/honey_olive_soap_1798701799936.webp';
+import aloeCreamImg from '../assets/images/aloe_moisturizer_cream_1798701801270.webp';
+import maamoulImg from '../assets/images/maamoul_date_cookies_1798701801605.webp';
+import sesameKaakImg from '../assets/images/sesame_kaak_cookies_1798701801954.webp';
+import laundrySoapImg from '../assets/images/traditional_laundry_soap_1798701802477.webp';
+import potteryVaseImg from '../assets/images/gazan_pottery_vase_1798703323699.webp';
+import decoratedPlateImg from '../assets/images/decorated_pottery_plate_1798703324495.webp';
+import coffeeCupsImg from '../assets/images/pottery_coffee_cups_1798703324588.webp';
+import tatreezCushionImg from '../assets/images/tatreez_cushion_cover_1798703324442.webp';
+import tatreezBagImg from '../assets/images/tatreez_embroidered_bag_1798703325410.webp';
+import largeBasketImg from '../assets/images/large_straw_basket_1798703337000.webp';
+import smallBasketsImg from '../assets/images/small_straw_baskets_set_1798703337033.webp';
+import oliveSpoonsImg from '../assets/images/olive_wood_spoons_set_1798703337857.webp';
+import oliveBoardImg from '../assets/images/olive_wood_cutting_board_1798703337859.webp';
 
 // بيانات الحرفيين والمنتجات باللغة العربية (سوق غزة)
 
@@ -30,7 +30,7 @@ export const artisans = [
     location: 'مدينة غزة',
     rating: 4.9,
     reviews: 142,
-    items: 24,
+    items: 5,
     imageBg: '#FFDBCA',
     icon: 'needle',
   },
@@ -41,7 +41,7 @@ export const artisans = [
     location: 'الفواخير، غزة',
     rating: 4.8,
     reviews: 96,
-    items: 18,
+    items: 5,
     imageBg: '#FFEDE6',
     icon: 'vase',
   },
@@ -52,7 +52,7 @@ export const artisans = [
     location: 'خان يونس',
     rating: 5.0,
     reviews: 84,
-    items: 15,
+    items: 7,
     imageBg: '#FFDBCA',
     icon: 'olive',
   },

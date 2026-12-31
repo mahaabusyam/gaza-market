@@ -27,7 +27,10 @@ export function roundMoney(amount) {
 
 // توحيد رقم الجوال لتسهيل المطابقة عند تسجيل دخول الحرفي
 export function normalizePhone(phone) {
-  const digits = String(phone || '').replace(/\D/g, '');
+  const normalizedDigits = String(phone || '').replace(/[٠-٩]/g, (d) =>
+    String('٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+  );
+  const digits = normalizedDigits.replace(/\D/g, '');
   if (digits.startsWith('970') && digits.length > 9) {
     return `0${digits.slice(3)}`;
   }
@@ -293,7 +296,7 @@ export function computeArtisanFinancials(artisan, orders, payouts = {}) {
     );
     const orderItemsQty = matchedItems.reduce((sum, item) => sum + (Number(item.quantity) || 0), 0);
 
-    if (order.status !== 'ملغي') {
+    if (order.status === 'تم التوصيل') {
       totalSales = roundMoney(totalSales + orderItemsTotal);
       unitsSold += orderItemsQty;
     }
@@ -312,7 +315,7 @@ export function computeArtisanFinancials(artisan, orders, payouts = {}) {
   const netEarned = roundMoney(totalSales - commission);
   const paidAmount = roundMoney(Number(payouts[artisan.id]?.paidAmount) || 0);
   const lastPaidAt = payouts[artisan.id]?.lastPaidAt || null;
-  const amountToPay = Math.max(0, roundMoney(netEarned - paidAmount));
+  const amountToPay = roundMoney(netEarned - paidAmount);
   const productsCount = products.filter((product) => doesProductBelongToArtisan(product, artisan)).length;
 
   return {

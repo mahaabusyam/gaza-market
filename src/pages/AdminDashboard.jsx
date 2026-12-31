@@ -172,6 +172,17 @@ export default function AdminDashboard() {
     }
   };
 
+  const handleDemoLogin = () => {
+    setIsAuthenticated(true);
+    setAuthError('');
+    setPassword('');
+    try {
+      window.sessionStorage.setItem(AUTH_STORAGE_KEY, 'true');
+    } catch {
+      // تجاهل أخطاء التخزين المؤقت إن وجدت
+    }
+  };
+
   const handleLogout = () => {
     setIsAuthenticated(false);
     setPassword('');
@@ -300,6 +311,14 @@ export default function AdminDashboard() {
             >
               دخول
             </button>
+
+            <button
+              type="button"
+              onClick={handleDemoLogin}
+              className="w-full bg-[#166534] text-white font-label text-label-md py-2.5 rounded-md shadow-sm hover:opacity-90 active:scale-[0.98] transition-all cursor-pointer"
+            >
+              دخول تجريبي - Demo Login
+            </button>
           </form>
 
           <div className="flex items-center gap-4 text-label-md">
@@ -338,7 +357,7 @@ export default function AdminDashboard() {
             <img
               src="/logo.png"
               alt="سوق غزة"
-              className="h-[64px] w-auto object-contain"
+              className="h-[64px] w-[64px] rounded-full object-contain"
             />
           </Link>
           <span className="font-label text-label-sm text-[#FFDBCA]">

@@ -115,6 +115,7 @@ export default function AdminPayments({ artisans, orders, payouts, onMarkPaid })
               {sortedRows.map((row) => {
                 const canPay = row.amountToPay > 0;
                 const fullyPaid = row.totalSales > 0 && row.amountToPay === 0;
+                const isNegative = row.amountToPay < 0;
                 return (
                   <tr key={row.artisan.id} className="hover:bg-surface-container/40 transition-colors">
                     <td className="px-gutter-md py-4 whitespace-nowrap">
@@ -131,7 +132,11 @@ export default function AdminPayments({ artisans, orders, payouts, onMarkPaid })
                     <td className="px-gutter-md py-4 font-medium text-[#B45309] tabular-nums whitespace-nowrap">
                       <span dir="ltr">{formatCurrency(row.commission)} ₪</span>
                     </td>
-                    <td className="px-gutter-md py-4 font-bold text-[#166534] tabular-nums whitespace-nowrap">
+                    <td
+                      className={`px-gutter-md py-4 font-bold tabular-nums whitespace-nowrap ${
+                        isNegative ? 'text-error' : 'text-[#166534]'
+                      }`}
+                    >
                       <span dir="ltr">{formatCurrency(row.amountToPay)} ₪</span>
                     </td>
                     <td className="px-gutter-md py-4 text-on-surface-variant tabular-nums whitespace-nowrap">
@@ -147,6 +152,10 @@ export default function AdminPayments({ artisans, orders, payouts, onMarkPaid })
                           <CheckIcon className="w-4 h-4" />
                           <span>تم الدفع</span>
                         </button>
+                      ) : isNegative ? (
+                        <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FEE2E2] text-error font-label text-label-sm">
+                          رصيد سالب (مسترد)
+                        </span>
                       ) : fullyPaid ? (
                         <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[#DCFCE7] text-[#166534] font-label text-label-sm">
                           <CheckIcon className="w-3.5 h-3.5" />
@@ -211,7 +220,12 @@ export default function AdminPayments({ artisans, orders, payouts, onMarkPaid })
                 </div>
                 <div className="bg-surface rounded-lg p-2">
                   <span className="block text-[11px] text-on-surface-variant">المستحق</span>
-                  <span dir="ltr" className="font-bold text-label-md text-[#166534] tabular-nums">
+                  <span
+                    dir="ltr"
+                    className={`font-bold text-label-md tabular-nums ${
+                      row.amountToPay < 0 ? 'text-error' : 'text-[#166534]'
+                    }`}
+                  >
                     {formatCurrency(row.amountToPay)} ₪
                   </span>
                 </div>
@@ -227,8 +241,16 @@ export default function AdminPayments({ artisans, orders, payouts, onMarkPaid })
                   <span>تم الدفع</span>
                 </button>
               ) : (
-                <div className="text-center font-label text-label-sm text-on-surface-variant py-1">
-                  {fullyPaid ? 'تم تسوية جميع المستحقات' : 'لا توجد مبيعات مستحقة حالياً'}
+                <div
+                  className={`text-center font-label text-label-sm py-1 ${
+                    row.amountToPay < 0 ? 'text-error' : 'text-on-surface-variant'
+                  }`}
+                >
+                  {row.amountToPay < 0
+                    ? 'رصيد سالب (مسترد)'
+                    : fullyPaid
+                      ? 'تم تسوية جميع المستحقات'
+                      : 'لا توجد مبيعات مستحقة حالياً'}
                 </div>
               )}
             </article>
