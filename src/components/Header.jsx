@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { CartIcon, CloseIcon, MenuIcon } from './icons';
 import MiniCartDropdown from './MiniCartDropdown';
 
@@ -163,13 +163,16 @@ export default function Header({
           </div>
 
           {/* زر انضم كحرفي */}
-          <a
-            href="#join-artisan"
-            onClick={(e) => handleNavClick(e, 'join-artisan')}
+          <Link
+            to="/join-artisan"
+            onClick={() => {
+              onCloseCart();
+              setMobileMenuOpen(false);
+            }}
             className="inline-flex items-center justify-center bg-primary text-on-primary font-label text-label-md px-3 sm:px-6 py-2 sm:py-3 min-h-9 sm:min-h-10 rounded-md shadow-cta hover:bg-dark-brown transition-colors duration-state-change ease-state-change whitespace-nowrap focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
           >
             <span>انضم كحرفي</span>
-          </a>
+          </Link>
 
           {/* زر قائمة الجوال */}
           <button

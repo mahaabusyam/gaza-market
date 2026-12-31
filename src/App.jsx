@@ -11,6 +11,7 @@ import { artisans, products } from './data/market';
 import ArtisanShop from './pages/ArtisanShop';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
+import JoinArtisanPage from './pages/JoinArtisanPage';
 
 const CART_STORAGE_KEY = 'gaza_market_cart_v2';
 
@@ -209,6 +210,7 @@ export default function App() {
                 <CheckoutPage items={cartItems} onClearCart={handleClearCart} />
               }
             />
+            <Route path="/join-artisan" element={<JoinArtisanPage />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
         </main>
