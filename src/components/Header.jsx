@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { CartIcon, CloseIcon, MenuIcon, PotteryLogoIcon } from './icons';
+import { CartIcon, CloseIcon, MenuIcon } from './icons';
 import MiniCartDropdown from './MiniCartDropdown';
 
 // روابط التنقل الرئيسية
@@ -95,17 +95,14 @@ export default function Header({
         <a
           href="#home"
           onClick={(e) => handleNavClick(e, 'home')}
-          className="flex items-center gap-gutter-xs sm:gap-gutter-sm shrink-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-md"
+          aria-label="سوق غزة - الصفحة الرئيسية"
+          className="animate-logo-enter inline-flex items-center justify-center shrink-0 group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary rounded-full"
         >
-          <span
-            className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-md bg-primary-container text-dark-brown transition-transform duration-200 group-hover:scale-105"
-            aria-hidden="true"
-          >
-            <PotteryLogoIcon className="w-5 h-5" />
-          </span>
-          <span className="font-headline font-bold text-title-md text-dark-brown whitespace-nowrap">
-            سوق غزة
-          </span>
+          <img
+            src="/logo.png"
+            alt="سوق غزة"
+            className="h-[56px] md:h-[68px] w-auto object-contain rounded-full transition-transform duration-200 ease-out md:group-hover:scale-105"
+          />
         </a>
 
         {/* قائمة التنقل لسطح المكتب */}

@@ -61,6 +61,26 @@
   animation: header-slide-down 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
+@keyframes logo-entrance {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) rotate(-5deg);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(1.04) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.animate-logo-enter {
+  animation: logo-entrance 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transform-origin: center;
+}
+
 @keyframes hero-fade-up {
   from {
     opacity: 0;
