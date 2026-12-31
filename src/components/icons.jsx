@@ -337,6 +337,59 @@ export function TrashIcon({ className = 'w-4 h-4' }) {
   );
 }
 
+export function PlusIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <line x1="12" y1="5" x2="12" y2="19" />
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
+  );
+}
+
+export function MinusIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <line x1="5" y1="12" x2="19" y2="12" />
+    </svg>
+  );
+}
+
+export function WhatsAppIcon({ className = 'w-5 h-5' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+      <path d="M9.5 9.2c.2-.4.5-.5.8-.3l1 .6c.2.2.3.5.2.8l-.4.7c-.1.2-.1.4 0 .6.4.7 1 1.3 1.7 1.7.2.1.4.1.6 0l.7-.4c.3-.1.6 0 .8.2l.6 1c.2.3.1.6-.3.8-.7.4-1.6.4-2.4.1-1.7-.7-3.4-2.4-4.1-4.1-.3-.8-.3-1.7.1-2.4z" />
+    </svg>
+  );
+}
+
 // دالة مساعدة لاختيار أيقونة الحرفي أو المنتج حسب الاسم
 export function CraftIcon({ name, className = 'w-16 h-16', strokeWidth = 1.5 }) {
   switch (name) {

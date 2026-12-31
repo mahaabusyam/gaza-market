@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import ArtisansSection from './components/ArtisansSection';
 import CartToast from './components/CartToast';
 import Footer from './components/Footer';
@@ -9,9 +9,51 @@ import ProductsSection from './components/ProductsSection';
 import WhyUs from './components/WhyUs';
 import { artisans, products } from './data/market';
 import ArtisanShop from './pages/ArtisanShop';
+import CartPage from './pages/CartPage';
+import CheckoutPage from './pages/CheckoutPage';
 
-// الصفحة الرئيسية لسوق غزة
+const CART_STORAGE_KEY = 'gaza_market_cart_v1';
+
+// قراءة السلة المحفوظة من localStorage بأمان
+function loadInitialCart() {
+  try {
+    const raw = window.localStorage.getItem(CART_STORAGE_KEY);
+    if (!raw) {
+      return [];
+    }
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) {
+      return [];
+    }
+    return parsed.filter(
+      (entry) =>
+        entry &&
+        entry.product &&
+        typeof entry.product.id === 'number' &&
+        typeof entry.quantity === 'number' &&
+        entry.quantity > 0
+    );
+  } catch {
+    return [];
+  }
+}
+
+// الصفحة الرئيسية لسوق غزة مع دعم التمرير المباشر نحو قسم المنتجات عند العودة من السلة
 function HomePage({ onAdd }) {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (hash) {
+      const targetId = hash.replace('#', '');
+      window.setTimeout(() => {
+        const element = document.getElementById(targetId);
+        if (element) {
+          element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      }, 60);
+    }
+  }, [hash]);
+
   return (
     <>
       <Hero />
@@ -23,12 +65,21 @@ function HomePage({ onAdd }) {
 }
 
 export default function App() {
-  const [cartItems, setCartItems] = useState([]);
+  const [cartItems, setCartItems] = useState(loadInitialCart);
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [toast, setToast] = useState(null);
   const [cartBump, setCartBump] = useState(false);
   const toastTimerRef = useRef(null);
   const bumpTimerRef = useRef(null);
+
+  // حفظ السلة تلقائياً في localStorage عند أي تغيير
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
+    } catch {
+      // تجاهل أخطاء مساحة التخزين إن وجدت
+    }
+  }, [cartItems]);
 
   // إجمالي عدد القطع في السلة
   const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
@@ -84,9 +135,28 @@ export default function App() {
     }, 2000);
   };
 
+  // تحديث كمية منتج في السلة (+ / -)
+  const handleUpdateQuantity = useCallback((productId, delta) => {
+    setCartItems((prev) =>
+      prev
+        .map((item) =>
+          item.product.id === productId
+            ? { ...item, quantity: item.quantity + delta }
+            : item
+        )
+        .filter((item) => item.quantity > 0)
+    );
+  }, []);
+
   // إزالة منتج من السلة
   const handleRemoveFromCart = useCallback((productId) => {
     setCartItems((prev) => prev.filter((item) => item.product.id !== productId));
+  }, []);
+
+  // إفراغ السلة بعد تأكيد الطلب
+  const handleClearCart = useCallback(() => {
+    setCartItems([]);
+    setIsCartOpen(false);
   }, []);
 
   const handleToggleCart = useCallback(() => {
@@ -116,6 +186,22 @@ export default function App() {
             <Route
               path="/artisan/:id"
               element={<ArtisanShop onAdd={handleAddToCart} />}
+            />
+            <Route
+              path="/cart"
+              element={
+                <CartPage
+                  items={cartItems}
+                  onUpdateQuantity={handleUpdateQuantity}
+                  onRemove={handleRemoveFromCart}
+                />
+              }
+            />
+            <Route
+              path="/checkout"
+              element={
+                <CheckoutPage items={cartItems} onClearCart={handleClearCart} />
+              }
             />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

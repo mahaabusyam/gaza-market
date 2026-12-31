@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { CraftIcon, TrashIcon } from './icons';
 
 // قائمة السلة المصغرة (تظهر أسفل أيقونة السلة في الهيدر)
@@ -101,20 +102,20 @@ export default function MiniCartDropdown({
             </div>
 
             <div className="grid grid-cols-2 gap-gutter-sm">
-              <button
-                type="button"
+              <Link
+                to="/cart"
                 onClick={onClose}
                 className="inline-flex items-center justify-center bg-surface-container-low text-dark-brown border border-outline-variant font-label text-label-md px-gutter-sm py-2.5 rounded-md hover:bg-primary-container transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 عرض السلة
-              </button>
-              <button
-                type="button"
+              </Link>
+              <Link
+                to="/checkout"
                 onClick={onClose}
                 className="inline-flex items-center justify-center bg-primary text-on-primary font-label text-label-md px-gutter-sm py-2.5 rounded-md shadow-cta hover:bg-dark-brown transition-colors duration-state-change ease-state-change cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 إتمام الطلب
-              </button>
+              </Link>
             </div>
           </div>
         </>
