@@ -1,4 +1,4 @@
-import { HeroVaseIcon } from './icons';
+import heroImage from '../assets/images/gaza_handicrafts_hero_1798702981240.jpg';
 
 export default function Hero() {
   const scrollToSection = (event, id) => {
@@ -53,31 +53,38 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* بطاقة العرض التوضيحية الرئيسية (النهاية في اتجاه RTL) */}
+        {/* بطاقة الصورة الرئيسية الكاملة (النهاية في اتجاه RTL) */}
         <div className="lg:col-span-6">
           <div
-            className="animate-hero-item rounded-xl bg-primary-container p-gutter-xl shadow-warm-lg border border-outline-variant/60 min-h-72 md:min-h-96 flex flex-col items-center justify-center gap-gutter-lg text-center"
+            className="animate-hero-item relative overflow-hidden rounded-xl shadow-warm-lg border border-outline-variant/60 min-h-72 md:min-h-96 flex flex-col items-center justify-end text-center"
             style={{ animationDelay: '220ms' }}
           >
+            {/* صورة خلفية تغطي كامل البطاقة */}
+            <img
+              src={heroImage}
+              alt="حرف غزاوية أصيلة تشمل الفخار والتطريز وخشب الزيتون وسلال القش"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+
+            {/* تدرج دافئ داكن من الأسفل للأعلى لضمان وضوح النص */}
             <div
-              className="animate-hero-item w-28 h-28 md:w-36 md:h-36 rounded-full bg-surface-container-low shadow-warm flex items-center justify-center text-dark-brown"
-              style={{ animationDelay: '80ms' }}
+              className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/25 to-transparent"
               aria-hidden="true"
-            >
-              <HeroVaseIcon className="w-16 h-16 md:w-20 md:h-20" />
-            </div>
-            <div className="flex flex-col items-center gap-gutter-xs">
+            />
+
+            {/* النص والوسم فوق الصورة */}
+            <div className="relative z-10 w-full px-gutter-lg py-gutter-xl flex flex-col items-center gap-gutter-xs backdrop-blur-[2px]">
               <span
-                className="animate-hero-item font-headline font-bold text-headline-md text-dark-brown"
+                className="animate-hero-item font-headline font-bold text-headline-md text-white [text-shadow:0_2px_10px_rgba(0,0,0,0.65)]"
                 style={{ animationDelay: '320ms' }}
               >
-                حِرفة غزاوية أصيلة
+                حرفة غزاوية أصيلة
               </span>
               <span
-                className="animate-hero-item inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-brown text-on-dark-brown font-label text-label-sm"
+                className="animate-hero-item inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-dark-brown/85 text-white border border-white/20 font-label text-label-sm [text-shadow:0_1px_4px_rgba(0,0,0,0.5)]"
                 style={{ animationDelay: '440ms' }}
               >
-                فخار · تطريز · خشب الزيتون · سلال
+                فخار - تطريز - خشب الزيتون - سلال
               </span>
             </div>
           </div>
