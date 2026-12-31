@@ -6,7 +6,7 @@ import ProductCard from './ProductCard';
 const ALL_CATEGORY = 'الكل';
 
 export default function ProductsSection({ products, onAdd }) {
-  const [sectionRef, isVisible] = useScrollReveal();
+  const [sectionRef, isVisible] = useScrollReveal({ threshold: 0 });
   const [activeCategory, setActiveCategory] = useState(ALL_CATEGORY);
 
   const filterOptions = [ALL_CATEGORY, ...categories];
@@ -19,7 +19,7 @@ export default function ProductsSection({ products, onAdd }) {
     <section
       id="products"
       ref={sectionRef}
-      className={`max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-section-sm md:py-section-lg reveal-section ${
+      className={`block w-full max-w-6xl mx-auto px-[12px] sm:px-page-margin md:px-gutter-xl py-section-sm md:py-section-lg reveal-section ${
         isVisible ? 'is-visible' : ''
       }`}
     >
@@ -32,11 +32,11 @@ export default function ProductsSection({ products, onAdd }) {
         </p>
       </div>
 
-      {/* أزرار تصفية الفئات بما فيها حرف يدوية */}
+      {/* أزرار تصفية الفئات بما فيها حرف يدوية - تلتف بسلاسة على الجوال */}
       <div
         role="tablist"
         aria-label="تصفية المنتجات حسب الفئة"
-        className="flex flex-wrap items-center gap-gutter-sm mb-gutter-xl"
+        className="flex flex-wrap overflow-x-visible items-center gap-gutter-sm mb-gutter-xl"
       >
         {filterOptions.map((category) => {
           const isActive = activeCategory === category;
@@ -59,8 +59,8 @@ export default function ProductsSection({ products, onAdd }) {
         })}
       </div>
 
-      {/* شبكة متجاوبة: عمود واحد للجوال، عمودان للتابلت، ثلاثة أعمدة لسطح المكتب */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-stretch gap-gutter-lg">
+      {/* شبكة متجاوبة: عمودان بمسافة 12px على الجوال، وثلاثة أعمدة على سطح المكتب */}
+      <div className="grid grid-cols-2 lg:grid-cols-3 items-stretch gap-[12px] sm:gap-gutter-lg w-full">
         {filteredProducts.map((product, index) => (
           <ProductCard
             key={`${activeCategory}-${product.id}`}

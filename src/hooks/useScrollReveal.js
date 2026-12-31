@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 
 // خطاف مراقبة ظهور العناصر أثناء التمرير باستخدام IntersectionObserver
+// نستخدم threshold: 0 حتى تظهر الأقسام الطويلة (مثل قسم المنتجات) على شاشات الجوال دون أن تعلق على opacity: 0
 export default function useScrollReveal(options = {}) {
-  const { threshold = 0.12, rootMargin = '0px 0px -36px 0px' } = options;
+  const { threshold = 0, rootMargin = '0px 0px 40px 0px' } = options;
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -14,6 +15,13 @@ export default function useScrollReveal(options = {}) {
 
     // في حال عدم دعم IntersectionObserver يتم إظهار العنصر مباشرة
     if (typeof window === 'undefined' || !('IntersectionObserver' in window)) {
+      setIsVisible(true);
+      return undefined;
+    }
+
+    // إظهار فوري إذا كان القسم ظاهراً بالفعل عند التحميل أو بعد التمرير السريع
+    const rect = element.getBoundingClientRect();
+    if (rect.top < window.innerHeight + 40 && rect.bottom > 0) {
       setIsVisible(true);
       return undefined;
     }
