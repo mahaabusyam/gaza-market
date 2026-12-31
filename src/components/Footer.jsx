@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
-import { PotteryLogoIcon } from './icons';
+import { PotteryLogoIcon, WhatsAppIcon } from './icons';
 
 const quickLinks = [
   { id: 'home', label: 'الرئيسية' },
@@ -10,7 +10,7 @@ const quickLinks = [
 ];
 
 export default function Footer() {
-  const [footerRef, isVisible] = useScrollReveal({ threshold: 0.08 });
+  const [footerRef, isVisible] = useScrollReveal({ threshold: 0 });
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -35,15 +35,15 @@ export default function Footer() {
     <footer
       id="join-artisan"
       ref={footerRef}
-      className={`bg-dark-brown text-on-dark-brown reveal-section ${
+      className={`w-full max-w-full overflow-x-hidden box-border m-0 bg-dark-brown text-on-dark-brown reveal-section ${
         isVisible ? 'is-visible' : ''
       }`}
     >
-      <div className="max-w-6xl mx-auto px-page-margin md:px-gutter-xl py-section-lg">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-xl md:gap-section-sm text-start">
+      <div className="w-full max-w-6xl mx-auto px-[16px] py-[24px] min-[641px]:px-page-margin md:px-gutter-xl min-[641px]:py-section-lg box-border">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-[16px] min-[641px]:gap-gutter-xl md:gap-section-sm text-center min-[641px]:text-start leading-[1.6]">
           {/* العمود الأول: نبذة عن سوق غزة */}
-          <div className="flex flex-col gap-gutter-md">
-            <div className="flex items-center gap-gutter-sm">
+          <div className="flex flex-col items-center min-[641px]:items-start gap-2.5 min-[641px]:gap-gutter-md">
+            <div className="flex items-center justify-center min-[641px]:justify-start gap-gutter-sm">
               <span
                 className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary"
                 aria-hidden="true"
@@ -54,25 +54,25 @@ export default function Footer() {
                 سوق غزة
               </span>
             </div>
-            <p className="font-body text-body-sm text-primary-container text-pretty max-w-prose">
+            <p className="font-body text-body-sm text-primary-container text-pretty max-w-prose leading-[1.6]">
               سوق غزة منصة دافئة تضع الإنسان في قلب التجربة، مخصصة لمشاركة الفخار
               المصنوع يدوياً والتطريز الفلسطيني وأعمال خشب الزيتون والسلال المنسوجة
               من حرفيي غزة مع العالم.
             </p>
           </div>
 
-          {/* العمود الثاني: روابط سريعة */}
-          <div className="flex flex-col gap-gutter-md">
+          {/* العمود الثاني: روابط سريعة (2x2 على الجوال، قائمة عمودية على سطح المكتب) */}
+          <div className="flex flex-col items-center min-[641px]:items-start gap-2.5 min-[641px]:gap-gutter-md">
             <h3 className="font-title font-bold text-title-md text-on-dark-brown">
               روابط سريعة
             </h3>
-            <ul className="flex flex-col gap-gutter-sm">
+            <ul className="w-full max-w-[260px] min-[641px]:max-w-none grid grid-cols-2 gap-[8px] min-[641px]:flex min-[641px]:flex-col min-[641px]:gap-gutter-sm">
               {quickLinks.map((link) => (
                 <li key={link.id}>
                   <a
                     href={`#${link.id}`}
                     onClick={(e) => handleLinkClick(e, link.id)}
-                    className="font-body text-body-sm text-primary-container hover:text-on-dark-brown transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container rounded-sm"
+                    className="font-body text-body-sm text-primary-container hover:text-on-dark-brown leading-[1.6] transition-colors duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container rounded-sm"
                   >
                     {link.label}
                   </a>
@@ -82,12 +82,12 @@ export default function Footer() {
           </div>
 
           {/* العمود الثالث: تواصل معنا */}
-          <div className="flex flex-col gap-gutter-md">
+          <div className="flex flex-col items-center min-[641px]:items-start gap-2.5 min-[641px]:gap-gutter-md">
             <h3 className="font-title font-bold text-title-md text-on-dark-brown">
               تواصل معنا
             </h3>
-            <div className="flex flex-col gap-gutter-sm">
-              <p className="font-body text-body-sm text-primary-container">
+            <div className="flex flex-col items-center min-[641px]:items-start gap-2 min-[641px]:gap-gutter-sm leading-[1.6]">
+              <p className="font-body text-body-sm text-primary-container leading-[1.6]">
                 البريد الإلكتروني:{' '}
                 <a
                   href="mailto:hello@gazamarket.org"
@@ -97,18 +97,29 @@ export default function Footer() {
                   hello@gazamarket.org
                 </a>
               </p>
-              <p className="font-body text-body-sm text-primary-container">
+              <p className="font-body text-body-sm text-primary-container leading-[1.6]">
                 الموقع: مدينة غزة، فلسطين
               </p>
+              <a
+                href="https://wa.me/970590000000"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-1 inline-flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1EBE5D] text-white font-label text-label-md px-4 py-2.5 rounded-md shadow-sm active:scale-[0.97] transition-all duration-state-change ease-state-change focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <WhatsAppIcon className="w-4 h-4 shrink-0" />
+                <span>تواصل واتساب</span>
+              </a>
             </div>
           </div>
         </div>
 
-        <div className="mt-section-sm pt-gutter-lg border-t border-on-dark-brown/20 flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
-          <p className="font-body text-body-sm text-primary-container">
+        <div className="mt-[16px] pt-[16px] min-[641px]:mt-section-sm min-[641px]:pt-gutter-lg border-t border-on-dark-brown/20 flex flex-col sm:flex-row items-center justify-between gap-2 min-[641px]:gap-gutter-sm text-center min-[641px]:text-start">
+          <p className="font-body text-body-sm text-primary-container leading-[1.6]">
             © سوق غزة <span dir="ltr">2026</span>
           </p>
-          <p className="font-body text-body-sm text-primary-container">صُنع بعناية</p>
+          <p className="font-body text-body-sm text-primary-container leading-[1.6]">
+            صُنع بعناية
+          </p>
         </div>
       </div>
     </footer>

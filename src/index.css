@@ -5,6 +5,11 @@
   html {
     scroll-behavior: smooth;
     font-family: "Cairo", system-ui, sans-serif;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   @media (prefers-reduced-motion: reduce) {
