@@ -84,15 +84,22 @@ export default function CartPage({ items, onUpdateQuantity, onRemove }) {
             >
               {/* صورة المنتج المصغرة */}
               <div
-                className="w-full sm:w-24 h-36 sm:h-24 shrink-0 rounded-md flex items-center justify-center text-dark-brown"
+                className="w-full sm:w-24 h-36 sm:h-24 shrink-0 rounded-md overflow-hidden flex items-center justify-center text-dark-brown"
                 style={{ backgroundColor: product.bgColor }}
-                aria-hidden="true"
               >
-                <CraftIcon
-                  name={product.icon}
-                  className="w-12 h-12 sm:w-10 sm:h-10"
-                  strokeWidth={1.6}
-                />
+                {product.image ? (
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    className="w-full h-full object-cover"
+                  />
+                ) : (
+                  <CraftIcon
+                    name={product.icon}
+                    className="w-12 h-12 sm:w-10 sm:h-10"
+                    strokeWidth={1.6}
+                  />
+                )}
               </div>
 
               {/* معلومات المنتج */}

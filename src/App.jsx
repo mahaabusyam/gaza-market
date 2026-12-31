@@ -12,9 +12,9 @@ import ArtisanShop from './pages/ArtisanShop';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
 
-const CART_STORAGE_KEY = 'gaza_market_cart_v1';
+const CART_STORAGE_KEY = 'gaza_market_cart_v2';
 
-// قراءة السلة المحفوظة من localStorage بأمان
+// قراءة السلة المحفوظة من localStorage بأمان ومطابقتها مع قائمة المنتجات الحالية
 function loadInitialCart() {
   try {
     const raw = window.localStorage.getItem(CART_STORAGE_KEY);
@@ -25,14 +25,20 @@ function loadInitialCart() {
     if (!Array.isArray(parsed)) {
       return [];
     }
-    return parsed.filter(
-      (entry) =>
-        entry &&
-        entry.product &&
-        typeof entry.product.id === 'number' &&
-        typeof entry.quantity === 'number' &&
-        entry.quantity > 0
-    );
+    return parsed
+      .filter(
+        (entry) =>
+          entry &&
+          entry.product &&
+          typeof entry.product.id === 'number' &&
+          typeof entry.quantity === 'number' &&
+          entry.quantity > 0
+      )
+      .map((entry) => {
+        const latest = products.find((p) => p.id === entry.product.id);
+        return latest ? { product: latest, quantity: entry.quantity } : null;
+      })
+      .filter(Boolean);
   } catch {
     return [];
   }

@@ -65,11 +65,19 @@ export default function ProductCard({
         <div
           className="w-full h-56 rounded-md overflow-hidden flex items-center justify-center text-dark-brown"
           style={{ backgroundColor: product.bgColor }}
-          aria-hidden="true"
         >
-          <div className="transition-transform duration-300 ease-out group-hover:scale-105">
-            <CraftIcon name={product.icon} className="w-16 h-16" strokeWidth={1.5} />
-          </div>
+          {product.image ? (
+            <img
+              src={product.image}
+              alt={product.name}
+              loading="lazy"
+              className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-105"
+            />
+          ) : (
+            <div className="transition-transform duration-300 ease-out group-hover:scale-105">
+              <CraftIcon name={product.icon} className="w-16 h-16" strokeWidth={1.5} />
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-gutter-xs text-start">
@@ -81,12 +89,18 @@ export default function ProductCard({
               dir="ltr"
               className="font-title font-bold text-title-md text-primary tabular-nums shrink-0"
             >
-              ${product.price.toFixed(2)}
+              {product.price} ₪
             </span>
           </div>
-          <p className="font-body text-body-sm text-on-surface-variant">
-            بواسطة {product.artisanName}
-          </p>
+          {product.description ? (
+            <p className="font-body text-body-sm text-on-surface-variant">
+              {product.description}
+            </p>
+          ) : (
+            <p className="font-body text-body-sm text-on-surface-variant">
+              بواسطة {product.artisanName}
+            </p>
+          )}
         </div>
       </div>
 

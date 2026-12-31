@@ -45,15 +45,22 @@ export default function MiniCartDropdown({
               >
                 {/* صورة مصغرة للمنتج */}
                 <div
-                  className="w-12 h-12 shrink-0 rounded-md flex items-center justify-center text-dark-brown"
+                  className="w-12 h-12 shrink-0 rounded-md overflow-hidden flex items-center justify-center text-dark-brown"
                   style={{ backgroundColor: product.bgColor }}
-                  aria-hidden="true"
                 >
-                  <CraftIcon
-                    name={product.icon}
-                    className="w-6 h-6"
-                    strokeWidth={1.6}
-                  />
+                  {product.image ? (
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <CraftIcon
+                      name={product.icon}
+                      className="w-6 h-6"
+                      strokeWidth={1.6}
+                    />
+                  )}
                 </div>
 
                 {/* تفاصيل المنتج */}
@@ -66,7 +73,7 @@ export default function MiniCartDropdown({
                       dir="ltr"
                       className="font-bold text-primary tabular-nums"
                     >
-                      ${product.price.toFixed(2)}
+                      {product.price} ₪
                     </span>
                     <span className="text-on-surface-variant text-label-sm">
                       الكمية: <span dir="ltr">{quantity}</span>
@@ -97,7 +104,7 @@ export default function MiniCartDropdown({
                 dir="ltr"
                 className="font-title font-bold text-title-lg text-dark-brown tabular-nums"
               >
-                ${totalPrice.toFixed(2)}
+                {totalPrice.toFixed(2)} ₪
               </span>
             </div>
 

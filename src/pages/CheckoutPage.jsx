@@ -416,15 +416,22 @@ export default function CheckoutPage({ items, onClearCart }) {
                 className="py-gutter-sm flex items-center gap-gutter-sm text-start"
               >
                 <div
-                  className="w-12 h-12 shrink-0 rounded-md flex items-center justify-center text-dark-brown"
+                  className="w-12 h-12 shrink-0 rounded-md overflow-hidden flex items-center justify-center text-dark-brown"
                   style={{ backgroundColor: product.bgColor }}
-                  aria-hidden="true"
                 >
-                  <CraftIcon
-                    name={product.icon}
-                    className="w-6 h-6"
-                    strokeWidth={1.6}
-                  />
+                  {product.image ? (
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <CraftIcon
+                      name={product.icon}
+                      className="w-6 h-6"
+                      strokeWidth={1.6}
+                    />
+                  )}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="font-title font-bold text-body-sm text-dark-brown truncate">
