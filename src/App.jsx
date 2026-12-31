@@ -8,6 +8,7 @@ import Hero from './components/Hero';
 import ProductsSection from './components/ProductsSection';
 import WhyUs from './components/WhyUs';
 import { artisans, products } from './data/market';
+import AdminDashboard from './pages/AdminDashboard';
 import ArtisanShop from './pages/ArtisanShop';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
@@ -176,48 +177,90 @@ export default function App() {
 
   return (
     <BrowserRouter>
-      <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body">
-        <Header
-          cartItems={cartItems}
-          cartCount={cartCount}
-          cartBump={cartBump}
-          isCartOpen={isCartOpen}
-          onToggleCart={handleToggleCart}
-          onCloseCart={handleCloseCart}
-          onRemoveItem={handleRemoveFromCart}
-        />
-
-        <main className="flex-1">
-          <Routes>
-            <Route path="/" element={<HomePage onAdd={handleAddToCart} />} />
-            <Route
-              path="/artisan/:id"
-              element={<ArtisanShop onAdd={handleAddToCart} />}
-            />
-            <Route
-              path="/cart"
-              element={
-                <CartPage
-                  items={cartItems}
-                  onUpdateQuantity={handleUpdateQuantity}
-                  onRemove={handleRemoveFromCart}
-                />
-              }
-            />
-            <Route
-              path="/checkout"
-              element={
-                <CheckoutPage items={cartItems} onClearCart={handleClearCart} />
-              }
-            />
-            <Route path="/join-artisan" element={<JoinArtisanPage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </main>
-
-        <Footer />
-        <CartToast toast={toast} />
-      </div>
+      <AppContent
+        cartItems={cartItems}
+        cartCount={cartCount}
+        cartBump={cartBump}
+        isCartOpen={isCartOpen}
+        toast={toast}
+        onToggleCart={handleToggleCart}
+        onCloseCart={handleCloseCart}
+        onRemoveFromCart={handleRemoveFromCart}
+        onUpdateQuantity={handleUpdateQuantity}
+        onAddToCart={handleAddToCart}
+        onClearCart={handleClearCart}
+      />
     </BrowserRouter>
+  );
+}
+
+function AppContent({
+  cartItems,
+  cartCount,
+  cartBump,
+  isCartOpen,
+  toast,
+  onToggleCart,
+  onCloseCart,
+  onRemoveFromCart,
+  onUpdateQuantity,
+  onAddToCart,
+  onClearCart,
+}) {
+  const { pathname } = useLocation();
+  const isAdminRoute = pathname.startsWith('/admin');
+
+  if (isAdminRoute) {
+    return (
+      <Routes>
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
+      </Routes>
+    );
+  }
+
+  return (
+    <div className="min-h-screen flex flex-col bg-surface text-on-surface font-body">
+      <Header
+        cartItems={cartItems}
+        cartCount={cartCount}
+        cartBump={cartBump}
+        isCartOpen={isCartOpen}
+        onToggleCart={onToggleCart}
+        onCloseCart={onCloseCart}
+        onRemoveItem={onRemoveFromCart}
+      />
+
+      <main className="flex-1">
+        <Routes>
+          <Route path="/" element={<HomePage onAdd={onAddToCart} />} />
+          <Route
+            path="/artisan/:id"
+            element={<ArtisanShop onAdd={onAddToCart} />}
+          />
+          <Route
+            path="/cart"
+            element={
+              <CartPage
+                items={cartItems}
+                onUpdateQuantity={onUpdateQuantity}
+                onRemove={onRemoveFromCart}
+              />
+            }
+          />
+          <Route
+            path="/checkout"
+            element={
+              <CheckoutPage items={cartItems} onClearCart={onClearCart} />
+            }
+          />
+          <Route path="/join-artisan" element={<JoinArtisanPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </main>
+
+      <Footer />
+      <CartToast toast={toast} />
+    </div>
   );
 }
