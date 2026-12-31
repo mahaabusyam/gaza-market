@@ -10,6 +10,15 @@ import aloeCreamImg from '../assets/images/aloe_moisturizer_cream_1798701801270.
 import maamoulImg from '../assets/images/maamoul_date_cookies_1798701801605.jpg';
 import sesameKaakImg from '../assets/images/sesame_kaak_cookies_1798701801954.jpg';
 import laundrySoapImg from '../assets/images/traditional_laundry_soap_1798701802477.jpg';
+import potteryVaseImg from '../assets/images/gazan_pottery_vase_1798703323699.jpg';
+import decoratedPlateImg from '../assets/images/decorated_pottery_plate_1798703324495.jpg';
+import coffeeCupsImg from '../assets/images/pottery_coffee_cups_1798703324588.jpg';
+import tatreezCushionImg from '../assets/images/tatreez_cushion_cover_1798703324442.jpg';
+import tatreezBagImg from '../assets/images/tatreez_embroidered_bag_1798703325410.jpg';
+import largeBasketImg from '../assets/images/large_straw_basket_1798703337000.jpg';
+import smallBasketsImg from '../assets/images/small_straw_baskets_set_1798703337033.jpg';
+import oliveSpoonsImg from '../assets/images/olive_wood_spoons_set_1798703337857.jpg';
+import oliveBoardImg from '../assets/images/olive_wood_cutting_board_1798703337859.jpg';
 
 // بيانات الحرفيين والمنتجات باللغة العربية (سوق غزة)
 
@@ -50,7 +59,13 @@ export const artisans = [
 ];
 
 // الفئات المعتمدة للمنتجات
-export const categories = ['مواد غذائية', 'عناية', 'مخبوزات', 'منظفات'];
+export const categories = [
+  'مواد غذائية',
+  'عناية',
+  'مخبوزات',
+  'منظفات',
+  'حرف يدوية',
+];
 
 export const products = [
   {
@@ -196,5 +211,114 @@ export const products = [
     bgColor: '#E3EEF6',
     icon: 'soap',
     image: laundrySoapImg,
+  },
+  // منتجات الحرف اليدوية الجديدة
+  {
+    id: 13,
+    name: 'مزهرية فخار غزاوية',
+    price: 65,
+    category: 'حرف يدوية',
+    description: 'مزهرية فخار مصنوعة يدوياً، بنقشات تراثية',
+    artisanName: 'محمود أبو سليم',
+    artisanId: 2,
+    bgColor: '#FFE8D6',
+    icon: 'vase',
+    image: potteryVaseImg,
+  },
+  {
+    id: 14,
+    name: 'صحن فخار مزخرف',
+    price: 45,
+    category: 'حرف يدوية',
+    description: 'صحن فخار للتقديم، شغل يدوي أصيل',
+    artisanName: 'محمود أبو سليم',
+    artisanId: 2,
+    bgColor: '#FFE8D6',
+    icon: 'bowl',
+    image: decoratedPlateImg,
+  },
+  {
+    id: 15,
+    name: 'طقم فناجين فخار (6 قطع)',
+    price: 90,
+    category: 'حرف يدوية',
+    description: 'فناجين قهوة فخار، دافية وتراثية',
+    artisanName: 'محمود أبو سليم',
+    artisanId: 2,
+    bgColor: '#FDF3D7',
+    icon: 'vase',
+    image: coffeeCupsImg,
+  },
+  {
+    id: 16,
+    name: 'مخدة تطريز فلسطيني',
+    price: 70,
+    category: 'حرف يدوية',
+    description: 'مخدة بتطريز فلسطيني يدوي، خيوط حمراء أصيلة',
+    artisanName: 'فاطمة المصري',
+    artisanId: 1,
+    bgColor: '#F3E9DC',
+    icon: 'needle',
+    image: tatreezCushionImg,
+  },
+  {
+    id: 17,
+    name: 'شنطة تطريز يدوي',
+    price: 85,
+    category: 'حرف يدوية',
+    description: 'شنطة قماش بتطريز فلسطيني، شغل إيد',
+    artisanName: 'فاطمة المصري',
+    artisanId: 1,
+    bgColor: '#FBE6EA',
+    icon: 'needle',
+    image: tatreezBagImg,
+  },
+  {
+    id: 18,
+    name: 'سلة قش خوص كبيرة',
+    price: 55,
+    category: 'حرف يدوية',
+    description: 'سلة خوص منسوجة يدوياً، للخبز والخضار',
+    artisanName: 'مرسم نادية وأخواتها',
+    artisanId: 3,
+    bgColor: '#E3EEF6',
+    icon: 'basket',
+    image: largeBasketImg,
+  },
+  {
+    id: 19,
+    name: 'سلة قش صغيرة (طقم 2)',
+    price: 40,
+    category: 'حرف يدوية',
+    description: 'سلتين قش صغار، للفواكه والتقديم',
+    artisanName: 'مرسم نادية وأخواتها',
+    artisanId: 3,
+    bgColor: '#E3EEF6',
+    icon: 'basket',
+    image: smallBasketsImg,
+  },
+  {
+    id: 20,
+    name: 'طقم ملاعق خشب زيتون (6 قطع)',
+    price: 50,
+    category: 'حرف يدوية',
+    description: 'ملاعق من خشب زيتون طبيعي، منحوتة يدوياً',
+    artisanName: 'مرسم نادية وأخواتها',
+    artisanId: 3,
+    bgColor: '#E6F0E4',
+    icon: 'olive',
+    image: oliveSpoonsImg,
+  },
+  {
+    id: 21,
+    name: 'لوح تقطيع خشب زيتون',
+    price: 60,
+    category: 'حرف يدوية',
+    description: 'لوح تقطيع من خشب زيتون، عروقه طبيعية وجميلة',
+    artisanName: 'مرسم نادية وأخواتها',
+    artisanId: 3,
+    bgColor: '#E6F0E4',
+    icon: 'olive',
+    image: oliveBoardImg,
   },
 ];
