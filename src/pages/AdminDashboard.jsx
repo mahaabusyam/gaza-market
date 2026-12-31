@@ -251,6 +251,9 @@ export default function AdminDashboard() {
             <h1 className="font-headline font-bold text-headline-md text-[#78350F]">
               لوحة تحكم الإدارة
             </h1>
+            <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#FDF3D7] border border-[#B45309]/30 text-[#78350F] font-label text-label-sm">
+              وضع تجريبي - Demo Mode
+            </span>
             <p className="font-body text-body-sm text-on-surface-variant">
               أدخل كلمة المرور للوصول إلى إدارة سوق غزة
             </p>
@@ -341,6 +344,9 @@ export default function AdminDashboard() {
           <span className="font-label text-label-sm text-[#FFDBCA]">
             لوحة إدارة المتجر
           </span>
+          <span className="inline-flex items-center px-2.5 py-0.5 rounded-full bg-white/15 border border-white/25 text-[#FFF7ED] font-label text-[11px]">
+            وضع تجريبي - Demo Mode
+          </span>
         </div>
 
         <nav className="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-1.5 overflow-y-auto">
@@ -417,9 +423,14 @@ export default function AdminDashboard() {
                 className="h-[46px] w-auto object-contain"
               />
             </Link>
-            <span className="font-title font-bold text-body-md text-[#FFF7ED] truncate">
-              {activeNav.label}
-            </span>
+            <div className="min-w-0 text-start">
+              <span className="block font-title font-bold text-body-md text-[#FFF7ED] truncate leading-tight">
+                {activeNav.label}
+              </span>
+              <span className="inline-flex items-center mt-0.5 px-2 py-0.2 rounded-full bg-white/15 text-[#FFDBCA] font-label text-[10px] leading-tight">
+                وضع تجريبي - Demo Mode
+              </span>
+            </div>
           </div>
 
           <button

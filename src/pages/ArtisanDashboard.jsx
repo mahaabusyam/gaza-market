@@ -172,6 +172,9 @@ export default function ArtisanDashboard() {
             <h1 className="font-headline font-bold text-headline-md text-[#78350F]">
               لوحة الحرفي
             </h1>
+            <span className="inline-flex items-center px-3 py-0.5 rounded-full bg-[#FDF3D7] border border-[#B45309]/30 text-[#78350F] font-label text-label-sm">
+              وضع تجريبي - Demo Mode
+            </span>
             <p className="font-body text-body-sm text-on-surface-variant">
               سجّل دخولك برقم جوالك للاطلاع على منتجاتك ومبيعاتك ورصيدك
             </p>
@@ -266,6 +269,9 @@ export default function ArtisanDashboard() {
           </div>
 
           <div className="flex items-center gap-2 shrink-0">
+            <span className="hidden md:inline-flex items-center px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-[#FFF7ED] font-label text-[11px]">
+              وضع تجريبي - Demo Mode
+            </span>
             <Link
               to="/"
               className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-white/10 text-[#FFF7ED] hover:bg-white/20 font-label text-label-sm transition-colors"

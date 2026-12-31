@@ -1,6 +1,0 @@
-{
-  "name": "سوق غزة",
-  "description": "متجر إلكتروني لدعم حرفيي غزة وشراء المنتجات اليدوية الأصيلة من الفخار والتطريز وخشب الزيتون والسلال مباشرة من صانعيها.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}

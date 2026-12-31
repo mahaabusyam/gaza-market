@@ -58,7 +58,7 @@ export default function Footer() {
             <p className="font-body text-body-sm text-primary-container text-pretty max-w-prose leading-[1.6]">
               سوق غزة منصة دافئة تضع الإنسان في قلب التجربة، مخصصة لمشاركة الفخار
               المصنوع يدوياً والتطريز الفلسطيني وأعمال خشب الزيتون والسلال المنسوجة
-              من حرفيي غزة مع العالم.
+              من حرفيي غزة — مشروع تجريبي - Demo.
             </p>
           </div>
 
@@ -116,7 +116,7 @@ export default function Footer() {
 
         <div className="mt-[16px] pt-[16px] min-[641px]:mt-section-sm min-[641px]:pt-gutter-lg border-t border-on-dark-brown/20 flex flex-col sm:flex-row items-center justify-between gap-2 min-[641px]:gap-gutter-sm text-center min-[641px]:text-start">
           <p className="font-body text-body-sm text-primary-container leading-[1.6]">
-            © سوق غزة <span dir="ltr">2026</span>
+            © سوق غزة <span dir="ltr">{new Date().getFullYear()}</span>
           </p>
           <p className="font-body text-body-sm text-primary-container leading-[1.6]">
             صُنع بعناية

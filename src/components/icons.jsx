@@ -19,26 +19,6 @@ export function PotteryLogoIcon({ className = 'w-5 h-5', strokeWidth = 1.75 }) {
   );
 }
 
-export function HeroVaseIcon({ className = 'w-16 h-16 md:w-20 md:h-20' }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M8 3h8" />
-      <path d="M9 3v3c0 1.2-2.5 2.5-2.5 6.5C6.5 16.5 8.5 21 12 21s5.5-4.5 5.5-8.5C17.5 8.5 15 7.2 15 6V3" />
-      <path d="M7.5 12h9" />
-      <path d="M8.5 16h7" />
-    </svg>
-  );
-}
-
 export function CartIcon({ className = 'w-5 h-5' }) {
   return (
     <svg
