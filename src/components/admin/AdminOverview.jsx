@@ -76,46 +76,52 @@ export default function AdminOverview({ stats, orders, onNavigate }) {
           </button>
         </div>
 
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[580px] text-start border-collapse">
-            <thead>
-              <tr className="bg-surface-container/70 border-b border-outline-variant/50 text-on-surface-variant font-label text-label-sm">
-                <th className="px-gutter-lg py-3 text-start">رقم الطلب</th>
-                <th className="px-gutter-lg py-3 text-start">العميل</th>
-                <th className="px-gutter-lg py-3 text-start">المدينة</th>
-                <th className="px-gutter-lg py-3 text-start">الإجمالي</th>
-                <th className="px-gutter-lg py-3 text-start">الحالة</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-outline-variant/40 text-body-sm">
-              {orders.slice(0, 5).map((order) => (
-                <tr key={order.id} className="hover:bg-surface-container/40 transition-colors">
-                  <td className="px-gutter-lg py-3.5 font-bold text-dark-brown whitespace-nowrap">
-                    <span dir="ltr">{order.id}</span>
-                  </td>
-                  <td className="px-gutter-lg py-3.5 text-on-surface font-medium whitespace-nowrap">
-                    {order.customer}
-                  </td>
-                  <td className="px-gutter-lg py-3.5 text-on-surface-variant whitespace-nowrap">
-                    {order.city}
-                  </td>
-                  <td className="px-gutter-lg py-3.5 font-bold text-primary whitespace-nowrap">
-                    <span dir="ltr">{order.total} ₪</span>
-                  </td>
-                  <td className="px-gutter-lg py-3.5 whitespace-nowrap">
-                    <span
-                      className={`inline-flex items-center px-3 py-1 rounded-full font-label text-label-sm ${
-                        statusBadgeClass[order.status] || 'bg-surface-container text-dark-brown'
-                      }`}
-                    >
-                      {order.status}
-                    </span>
-                  </td>
+        {orders.length === 0 ? (
+          <div className="px-gutter-lg py-gutter-xl text-center text-on-surface-variant font-body text-body-sm">
+            لا توجد طلبات مسجلة بعد. أي طلب يتم إرساله من المتجر سيظهر هنا تلقائياً.
+          </div>
+        ) : (
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[580px] text-start border-collapse">
+              <thead>
+                <tr className="bg-surface-container/70 border-b border-outline-variant/50 text-on-surface-variant font-label text-label-sm">
+                  <th className="px-gutter-lg py-3 text-start">رقم الطلب</th>
+                  <th className="px-gutter-lg py-3 text-start">العميل</th>
+                  <th className="px-gutter-lg py-3 text-start">المدينة</th>
+                  <th className="px-gutter-lg py-3 text-start">الإجمالي</th>
+                  <th className="px-gutter-lg py-3 text-start">الحالة</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+              </thead>
+              <tbody className="divide-y divide-outline-variant/40 text-body-sm">
+                {orders.slice(0, 5).map((order) => (
+                  <tr key={order.id} className="hover:bg-surface-container/40 transition-colors">
+                    <td className="px-gutter-lg py-3.5 font-bold text-dark-brown whitespace-nowrap">
+                      <span dir="ltr">{order.id}</span>
+                    </td>
+                    <td className="px-gutter-lg py-3.5 text-on-surface font-medium whitespace-nowrap">
+                      {order.customer}
+                    </td>
+                    <td className="px-gutter-lg py-3.5 text-on-surface-variant whitespace-nowrap">
+                      {order.city}
+                    </td>
+                    <td className="px-gutter-lg py-3.5 font-bold text-primary whitespace-nowrap">
+                      <span dir="ltr">{order.total} ₪</span>
+                    </td>
+                    <td className="px-gutter-lg py-3.5 whitespace-nowrap">
+                      <span
+                        className={`inline-flex items-center px-3 py-1 rounded-full font-label text-label-sm ${
+                          statusBadgeClass[order.status] || 'bg-surface-container text-dark-brown'
+                        }`}
+                      >
+                        {order.status}
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </section>
     </div>
   );

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import AdminAnalytics from '../components/admin/AdminAnalytics';
 import AdminArtisans from '../components/admin/AdminArtisans';
@@ -9,19 +9,36 @@ import {
   LockIcon,
   LogoutIcon,
   OrdersIcon,
+  PaymentsIcon,
   ProductsIcon,
   StoreIcon,
 } from '../components/admin/AdminIcons';
 import AdminOrders from '../components/admin/AdminOrders';
 import AdminOverview from '../components/admin/AdminOverview';
+import AdminPayments from '../components/admin/AdminPayments';
 import AdminProducts from '../components/admin/AdminProducts';
-import { CloseIcon, MenuIcon } from '../components/icons';
+import { CloseIcon, MenuIcon, WhatsAppIcon } from '../components/icons';
+import { products } from '../data/market';
 import {
-  adminProducts,
-  initialArtisans,
-  initialOrders,
-  overviewStats,
-} from '../data/adminDemo';
+  ARTISANS_STORAGE_KEY,
+  ARTISANS_UPDATED_EVENT,
+  buildOrderWhatsAppUrl,
+  computeArtisanFinancials,
+  computeProductSalesMap,
+  formatCurrency,
+  isOrderToday,
+  loadArtisans,
+  loadOrders,
+  loadPayouts,
+  markArtisanPaid,
+  ORDERS_STORAGE_KEY,
+  ORDERS_UPDATED_EVENT,
+  PAYOUTS_STORAGE_KEY,
+  PAYOUTS_UPDATED_EVENT,
+  roundMoney,
+  saveArtisans,
+  saveOrders,
+} from '../utils/storeData';
 
 const ADMIN_PASSWORD = '1234';
 const AUTH_STORAGE_KEY = 'gaza_admin_auth_v1';
@@ -31,6 +48,7 @@ const NAV_ITEMS = [
   { id: 'artisans', label: 'الحرفيين', Icon: ArtisansIcon },
   { id: 'products', label: 'المنتجات', Icon: ProductsIcon },
   { id: 'orders', label: 'الطلبات', Icon: OrdersIcon },
+  { id: 'payments', label: 'المدفوعات', Icon: PaymentsIcon },
   { id: 'analytics', label: 'التحليل', Icon: AnalyticsIcon },
 ];
 
@@ -50,21 +68,93 @@ export default function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const [artisans, setArtisans] = useState(initialArtisans);
-  const [orders, setOrders] = useState(initialOrders);
+  const [artisans, setArtisans] = useState(loadArtisans);
+  const [orders, setOrders] = useState(loadOrders);
+  const [payouts, setPayouts] = useState(loadPayouts);
+  const [incomingOrderAlert, setIncomingOrderAlert] = useState(null);
+  const prevOrderIdsRef = useRef(new Set(orders.map((order) => order.id)));
 
-  // تحديث عدد الحرفيين والطلبات في البطاقات الإحصائية عند تعديل البيانات أثناء الجلسة
+  // مزامنة فورية للطلبات والحرفيين والمدفوعات من localStorage
+  useEffect(() => {
+    const syncOrders = () => {
+      const latest = loadOrders();
+      const prevIds = prevOrderIdsRef.current;
+      const arrived = latest.find((order) => order.status === 'جديد' && !prevIds.has(order.id));
+      prevOrderIdsRef.current = new Set(latest.map((order) => order.id));
+      setOrders(latest);
+      if (arrived) {
+        setIncomingOrderAlert(arrived);
+      }
+    };
+
+    const syncArtisans = () => setArtisans(loadArtisans());
+    const syncPayouts = () => setPayouts(loadPayouts());
+
+    const handleStorage = (event) => {
+      if (!event.key || event.key === ORDERS_STORAGE_KEY) syncOrders();
+      if (!event.key || event.key === ARTISANS_STORAGE_KEY) syncArtisans();
+      if (!event.key || event.key === PAYOUTS_STORAGE_KEY) syncPayouts();
+    };
+
+    window.addEventListener('storage', handleStorage);
+    window.addEventListener(ORDERS_UPDATED_EVENT, syncOrders);
+    window.addEventListener(ARTISANS_UPDATED_EVENT, syncArtisans);
+    window.addEventListener(PAYOUTS_UPDATED_EVENT, syncPayouts);
+    return () => {
+      window.removeEventListener('storage', handleStorage);
+      window.removeEventListener(ORDERS_UPDATED_EVENT, syncOrders);
+      window.removeEventListener(ARTISANS_UPDATED_EVENT, syncArtisans);
+      window.removeEventListener(PAYOUTS_UPDATED_EVENT, syncPayouts);
+    };
+  }, []);
+
+  // عدد الطلبات الجديدة لشارة التنبيه الحمراء على "الطلبات"
+  const newOrdersCount = useMemo(
+    () => orders.filter((order) => order.status === 'جديد').length,
+    [orders]
+  );
+
+  // حساب الإحصائيات تلقائياً من الطلبات الحقيقية فقط
   const liveStats = useMemo(() => {
-    return overviewStats.map((stat) => {
-      if (stat.id === 'artisans') {
-        return { ...stat, value: String(artisans.length) };
-      }
-      if (stat.id === 'products') {
-        return { ...stat, value: String(adminProducts.length) };
-      }
-      return stat;
+    const validOrders = orders.filter((order) => order.status !== 'ملغي');
+    const totalSales = roundMoney(
+      validOrders.reduce((sum, order) => sum + (Number(order.total) || 0), 0)
+    );
+    const todayOrdersCount = orders.filter(isOrderToday).length;
+
+    return [
+      { id: 'artisans', label: 'إجمالي الحرفيين', value: String(artisans.length) },
+      { id: 'products', label: 'إجمالي المنتجات', value: String(products.length) },
+      { id: 'sales', label: 'إجمالي المبيعات', value: `${formatCurrency(totalSales)} شيكل` },
+      { id: 'ordersToday', label: 'الطلبات اليوم', value: String(todayOrdersCount) },
+    ];
+  }, [artisans.length, orders]);
+
+  // إثراء الحرفيين بالمبيعات الحقيقية وعدد المنتجات الحقيقي
+  const enrichedArtisans = useMemo(() => {
+    return artisans.map((artisan) => {
+      const fin = computeArtisanFinancials(artisan, orders, payouts);
+      return {
+        ...artisan,
+        productsCount: fin.productsCount,
+        totalSales: fin.totalSales,
+      };
     });
-  }, [artisans.length]);
+  }, [artisans, orders, payouts]);
+
+  // إثراء المنتجات بالمبيعات الحقيقية من الطلبات
+  const liveProducts = useMemo(() => {
+    const salesMap = computeProductSalesMap(orders);
+    return products.map((product) => {
+      const sold = salesMap[product.id] || 0;
+      const baseStock = 30;
+      return {
+        ...product,
+        sold,
+        stock: Math.max(0, baseStock - sold),
+      };
+    });
+  }, [orders]);
 
   const handleLoginSubmit = (event) => {
     event.preventDefault();
@@ -95,25 +185,33 @@ export default function AdminDashboard() {
   };
 
   const handleAddArtisan = (newArtisan) => {
-    setArtisans((prev) => [newArtisan, ...prev]);
+    const next = [newArtisan, ...artisans];
+    setArtisans(next);
+    saveArtisans(next);
   };
 
   const handleToggleArtisanStatus = (artisanId) => {
-    setArtisans((prev) =>
-      prev.map((artisan) =>
-        artisan.id === artisanId
-          ? { ...artisan, status: artisan.status === 'نشط' ? 'معلق' : 'نشط' }
-          : artisan
-      )
+    const next = artisans.map((artisan) =>
+      artisan.id === artisanId
+        ? { ...artisan, status: artisan.status === 'نشط' ? 'معلق' : 'نشط' }
+        : artisan
     );
+    setArtisans(next);
+    saveArtisans(next);
   };
 
   const handleOrderStatusChange = (orderId, nextStatus) => {
-    setOrders((prev) =>
-      prev.map((order) =>
-        order.id === orderId ? { ...order, status: nextStatus } : order
-      )
+    const next = orders.map((order) =>
+      order.id === orderId ? { ...order, status: nextStatus } : order
     );
+    prevOrderIdsRef.current = new Set(next.map((order) => order.id));
+    setOrders(next);
+    saveOrders(next);
+  };
+
+  const handleMarkArtisanPaid = (artisanId, amountToPay) => {
+    const nextPayouts = markArtisanPaid(artisanId, amountToPay);
+    setPayouts(nextPayouts);
   };
 
   const handleSelectTab = (tabId) => {
@@ -201,12 +299,21 @@ export default function AdminDashboard() {
             </button>
           </form>
 
-          <Link
-            to="/"
-            className="font-label text-label-md text-on-surface-variant hover:text-[#78350F] transition-colors mt-1"
-          >
-            العودة إلى المتجر الرئيسي
-          </Link>
+          <div className="flex items-center gap-4 text-label-md">
+            <Link
+              to="/"
+              className="font-label text-on-surface-variant hover:text-[#78350F] transition-colors"
+            >
+              العودة للمتجر
+            </Link>
+            <span className="text-outline-variant">|</span>
+            <Link
+              to="/artisan"
+              className="font-label text-[#166534] hover:text-[#78350F] transition-colors"
+            >
+              لوحة الحرفي
+            </Link>
+          </div>
         </div>
       </div>
     );
@@ -239,26 +346,44 @@ export default function AdminDashboard() {
         <nav className="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-1.5 overflow-y-auto">
           {NAV_ITEMS.map(({ id, label, Icon }) => {
             const isActive = activeTab === id;
+            const showRedBadge = id === 'orders' && newOrdersCount > 0;
             return (
               <button
                 key={id}
                 type="button"
                 onClick={() => handleSelectTab(id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`w-full flex items-center gap-3 px-4 py-3 rounded-lg font-label text-label-md text-start transition-colors cursor-pointer ${
+                className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-lg font-label text-label-md text-start transition-colors cursor-pointer ${
                   isActive
                     ? 'bg-[#FFF7ED] text-[#78350F] shadow-sm font-bold'
                     : 'text-[#FFF7ED]/90 hover:bg-white/10 hover:text-white'
                 }`}
               >
-                <Icon className="w-5 h-5 shrink-0" />
-                <span>{label}</span>
+                <span className="flex items-center gap-3 min-w-0">
+                  <Icon className="w-5 h-5 shrink-0" />
+                  <span className="truncate">{label}</span>
+                </span>
+                {showRedBadge && (
+                  <span
+                    aria-label={`${newOrdersCount} طلبات جديدة`}
+                    className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center tabular-nums shrink-0"
+                  >
+                    {newOrdersCount}
+                  </span>
+                )}
               </button>
             );
           })}
         </nav>
 
         <div className="px-gutter-md py-gutter-md border-t border-white/15 flex flex-col gap-1.5">
+          <Link
+            to="/artisan"
+            className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg font-label text-label-md text-[#FFF7ED]/90 hover:bg-white/10 hover:text-white transition-colors"
+          >
+            <ArtisansIcon className="w-5 h-5 shrink-0" />
+            <span>لوحة الحرفي</span>
+          </Link>
           <Link
             to="/"
             className="w-full flex items-center gap-3 px-4 py-2.5 rounded-lg font-label text-label-md text-[#FFF7ED]/90 hover:bg-white/10 hover:text-white transition-colors"
@@ -302,12 +427,15 @@ export default function AdminDashboard() {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
             aria-label={mobileMenuOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
-            className="w-10 h-10 rounded-lg inline-flex items-center justify-center text-[#FFF7ED] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+            className="relative w-10 h-10 rounded-lg inline-flex items-center justify-center text-[#FFF7ED] hover:bg-white/10 transition-colors cursor-pointer shrink-0"
           >
             {mobileMenuOpen ? (
               <CloseIcon className="w-6 h-6" />
             ) : (
               <MenuIcon className="w-6 h-6" />
+            )}
+            {!mobileMenuOpen && newOrdersCount > 0 && (
+              <span className="absolute top-1 end-1 w-2.5 h-2.5 rounded-full bg-red-600 ring-2 ring-[#78350F]" />
             )}
           </button>
         </div>
@@ -319,6 +447,7 @@ export default function AdminDashboard() {
         >
           {NAV_ITEMS.map(({ id, label, Icon }) => {
             const isActive = activeTab === id;
+            const showRedBadge = id === 'orders' && newOrdersCount > 0;
             return (
               <button
                 key={id}
@@ -333,6 +462,11 @@ export default function AdminDashboard() {
               >
                 <Icon className="w-4 h-4 shrink-0" />
                 <span>{label}</span>
+                {showRedBadge && (
+                  <span className="min-w-[18px] h-[18px] px-1 rounded-full bg-red-600 text-white text-[10px] font-bold flex items-center justify-center tabular-nums">
+                    {newOrdersCount}
+                  </span>
+                )}
               </button>
             );
           })}
@@ -343,23 +477,39 @@ export default function AdminDashboard() {
           <div className="border-t border-white/15 bg-[#662C0C] px-4 py-3 flex flex-col gap-1.5 animate-dropdown-enter">
             {NAV_ITEMS.map(({ id, label, Icon }) => {
               const isActive = activeTab === id;
+              const showRedBadge = id === 'orders' && newOrdersCount > 0;
               return (
                 <button
                   key={id}
                   type="button"
                   onClick={() => handleSelectTab(id)}
-                  className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-label text-label-md text-start transition-colors cursor-pointer ${
+                  className={`w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-lg font-label text-label-md text-start transition-colors cursor-pointer ${
                     isActive
                       ? 'bg-[#FFF7ED] text-[#78350F] font-bold'
                       : 'text-[#FFF7ED] hover:bg-white/10'
                   }`}
                 >
-                  <Icon className="w-5 h-5 shrink-0" />
-                  <span>{label}</span>
+                  <span className="flex items-center gap-3">
+                    <Icon className="w-5 h-5 shrink-0" />
+                    <span>{label}</span>
+                  </span>
+                  {showRedBadge && (
+                    <span className="min-w-[22px] h-[22px] px-1.5 rounded-full bg-red-600 text-white text-[11px] font-bold flex items-center justify-center tabular-nums">
+                      {newOrdersCount}
+                    </span>
+                  )}
                 </button>
               );
             })}
             <div className="h-px bg-white/15 my-1" />
+            <Link
+              to="/artisan"
+              onClick={() => setMobileMenuOpen(false)}
+              className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-lg font-label text-label-md text-[#FFF7ED]/90 hover:bg-white/10"
+            >
+              <ArtisansIcon className="w-5 h-5 shrink-0" />
+              <span>لوحة الحرفي</span>
+            </Link>
             <Link
               to="/"
               onClick={() => setMobileMenuOpen(false)}
@@ -381,7 +531,53 @@ export default function AdminDashboard() {
       </header>
 
       {/* المحتوى الرئيسي للوحة التحكم */}
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1360px] w-full mx-auto">
+      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1360px] w-full mx-auto flex flex-col gap-gutter-md">
+        {/* تنبيه فوري عند وصول طلب جديد مع زر واتساب */}
+        {incomingOrderAlert && (
+          <div
+            role="status"
+            className="animate-dropdown-enter rounded-xl bg-[#DCFCE7] border border-[#166534]/30 px-gutter-md py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-start"
+          >
+            <div className="text-body-sm text-[#166534]">
+              <span className="font-bold">طلب جديد وصل! </span>
+              <span dir="ltr" className="font-bold">{incomingOrderAlert.id}</span>
+              {' — '}
+              <span>{incomingOrderAlert.customer}</span>
+              {' · '}
+              <span dir="ltr" className="font-bold">{formatCurrency(incomingOrderAlert.total)} ₪</span>
+            </div>
+            <div className="flex items-center gap-2 shrink-0">
+              <a
+                href={buildOrderWhatsAppUrl(incomingOrderAlert)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-[#166534] text-white font-label text-label-sm hover:opacity-90"
+              >
+                <WhatsAppIcon className="w-4 h-4" />
+                <span>إرسال واتساب</span>
+              </a>
+              <button
+                type="button"
+                onClick={() => {
+                  handleSelectTab('orders');
+                  setIncomingOrderAlert(null);
+                }}
+                className="px-3 py-1.5 rounded-md bg-white text-[#78350F] border border-outline-variant font-label text-label-sm hover:bg-surface cursor-pointer"
+              >
+                عرض الطلب
+              </button>
+              <button
+                type="button"
+                onClick={() => setIncomingOrderAlert(null)}
+                aria-label="إغلاق التنبيه"
+                className="p-1.5 rounded-md text-[#166534] hover:bg-black/5 cursor-pointer"
+              >
+                <CloseIcon className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        )}
+
         {activeTab === 'overview' && (
           <AdminOverview
             stats={liveStats}
@@ -391,19 +587,27 @@ export default function AdminDashboard() {
         )}
         {activeTab === 'artisans' && (
           <AdminArtisans
-            artisans={artisans}
+            artisans={enrichedArtisans}
             onAddArtisan={handleAddArtisan}
             onToggleStatus={handleToggleArtisanStatus}
           />
         )}
-        {activeTab === 'products' && <AdminProducts products={adminProducts} />}
+        {activeTab === 'products' && <AdminProducts products={liveProducts} />}
         {activeTab === 'orders' && (
           <AdminOrders
             orders={orders}
             onStatusChange={handleOrderStatusChange}
           />
         )}
-        {activeTab === 'analytics' && <AdminAnalytics />}
+        {activeTab === 'payments' && (
+          <AdminPayments
+            artisans={artisans}
+            orders={orders}
+            payouts={payouts}
+            onMarkPaid={handleMarkArtisanPaid}
+          />
+        )}
+        {activeTab === 'analytics' && <AdminAnalytics orders={orders} />}
       </main>
     </div>
   );

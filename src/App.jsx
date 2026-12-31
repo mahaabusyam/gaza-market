@@ -9,6 +9,7 @@ import ProductsSection from './components/ProductsSection';
 import WhyUs from './components/WhyUs';
 import { artisans, products } from './data/market';
 import AdminDashboard from './pages/AdminDashboard';
+import ArtisanDashboard from './pages/ArtisanDashboard';
 import ArtisanShop from './pages/ArtisanShop';
 import CartPage from './pages/CartPage';
 import CheckoutPage from './pages/CheckoutPage';
@@ -209,12 +210,22 @@ function AppContent({
 }) {
   const { pathname } = useLocation();
   const isAdminRoute = pathname.startsWith('/admin');
+  const isArtisanDashboardRoute = pathname === '/artisan' || pathname === '/artisan/';
 
   if (isAdminRoute) {
     return (
       <Routes>
         <Route path="/admin" element={<AdminDashboard />} />
         <Route path="/admin/*" element={<Navigate to="/admin" replace />} />
+      </Routes>
+    );
+  }
+
+  if (isArtisanDashboardRoute) {
+    return (
+      <Routes>
+        <Route path="/artisan" element={<ArtisanDashboard />} />
+        <Route path="/artisan/" element={<ArtisanDashboard />} />
       </Routes>
     );
   }

@@ -7,10 +7,11 @@ import {
   CraftIcon,
   WhatsAppIcon,
 } from '../components/icons';
-
-// رسوم التوصيل الثابتة ورقم واتساب المتجر (للاستبدال لاحقاً)
-const DELIVERY_FEE = 20;
-const WHATSAPP_NUMBER = '970590000000';
+import {
+  buildOrderWhatsAppUrl,
+  createOrderFromCheckout,
+  DELIVERY_FEE,
+} from '../utils/storeData';
 
 // قائمة المدن المتاحة في قطاع غزة
 const CITIES = [
@@ -33,6 +34,7 @@ export default function CheckoutPage({ items, onClearCart }) {
   });
   const [errors, setErrors] = useState({});
   const [orderSuccess, setOrderSuccess] = useState(false);
+  const [placedOrderId, setPlacedOrderId] = useState('');
   const [whatsappUrl, setWhatsappUrl] = useState('');
 
   useEffect(() => {
@@ -71,37 +73,22 @@ export default function CheckoutPage({ items, onClearCart }) {
     return Object.keys(nextErrors).length === 0;
   };
 
-  const buildWhatsAppUrl = () => {
-    const productLines = items
-      .map(
-        ({ product, quantity }) =>
-          `- ${product.name} x ${quantity} = ${(product.price * quantity).toFixed(2)} شيكل`
-      )
-      .join('\n');
-
-    const notesValue = form.notes.trim() || 'لا توجد';
-    const message =
-      `طلب جديد من سوق غزة:\n\n` +
-      `${productLines}\n\n` +
-      `المجموع الفرعي: ${subtotal.toFixed(2)} شيكل\n` +
-      `رسوم التوصيل: ${DELIVERY_FEE.toFixed(2)} شيكل\n` +
-      `الاسم: ${form.fullName.trim()}\n` +
-      `الجوال: ${form.phone.trim()}\n` +
-      `المدينة: ${form.city}\n` +
-      `العنوان: ${form.address.trim()}\n` +
-      `الملاحظات: ${notesValue}\n\n` +
-      `الإجمالي: ${total.toFixed(2)} شيكل`;
-
-    return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-  };
-
   const handleSubmit = (event) => {
     event.preventDefault();
     if (!validate()) {
       return;
     }
 
-    const url = buildWhatsAppUrl();
+    // حفظ الطلب الحقيقي في localStorage ليظهر فوراً في لوحة الإدارة ولوحة الحرفي
+    const savedOrder = createOrderFromCheckout({
+      items,
+      customer: form,
+      subtotal,
+      deliveryFee: DELIVERY_FEE,
+    });
+    setPlacedOrderId(savedOrder.id);
+
+    const url = buildOrderWhatsAppUrl(savedOrder);
     setWhatsappUrl(url);
 
     // فتح رابط واتساب عبر عنصر رابط آمن دون استخدام window.open
@@ -141,8 +128,17 @@ export default function CheckoutPage({ items, onClearCart }) {
             className="animate-hero-item font-body text-body-md text-on-surface-variant max-w-md"
             style={{ animationDelay: '220ms' }}
           >
-            شكراً لدعمك حرفيي غزة. تم تجهيز تفاصيل طلبك لإرسالها عبر واتساب.
+            شكراً لدعمك حرفيي غزة. تم تسجيل طلبك بنجاح وتجهيز تفاصيله لإرسالها عبر واتساب.
           </p>
+
+          {placedOrderId && (
+            <span
+              className="animate-hero-item inline-flex items-center px-4 py-1.5 rounded-full bg-primary-container text-dark-brown font-label text-label-md"
+              style={{ animationDelay: '260ms' }}
+            >
+              رقم الطلب: <span dir="ltr" className="ms-1 font-bold">{placedOrderId}</span>
+            </span>
+          )}
 
           <div
             className="animate-hero-item flex flex-wrap items-center justify-center gap-gutter-md pt-gutter-xs"
