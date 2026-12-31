@@ -1,6 +1,6 @@
 import { useLocation, useNavigate } from 'react-router-dom';
 import useScrollReveal from '../hooks/useScrollReveal';
-import { PotteryLogoIcon, WhatsAppIcon } from './icons';
+import { WhatsAppIcon } from './icons';
 
 const quickLinks = [
   { id: 'home', label: 'الرئيسية' },
@@ -43,17 +43,18 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-[16px] min-[641px]:gap-gutter-xl md:gap-section-sm text-center min-[641px]:text-start leading-[1.6]">
           {/* العمود الأول: نبذة عن سوق غزة */}
           <div className="flex flex-col items-center min-[641px]:items-start gap-2.5 min-[641px]:gap-gutter-md">
-            <div className="flex items-center justify-center min-[641px]:justify-start gap-gutter-sm">
-              <span
-                className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary"
-                aria-hidden="true"
-              >
-                <PotteryLogoIcon className="w-5 h-5" />
-              </span>
-              <span className="font-headline font-bold text-title-lg text-on-dark-brown">
-                سوق غزة
-              </span>
-            </div>
+            <a
+              href="#home"
+              onClick={(e) => handleLinkClick(e, 'home')}
+              aria-label="سوق غزة - الصفحة الرئيسية"
+              className="self-center inline-flex items-center justify-center group focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-container rounded-full"
+            >
+              <img
+                src="/logo.png"
+                alt="سوق غزة"
+                className="h-[60px] md:h-[72px] w-auto object-contain rounded-full transition-transform duration-200 ease-out md:group-hover:scale-105"
+              />
+            </a>
             <p className="font-body text-body-sm text-primary-container text-pretty max-w-prose leading-[1.6]">
               سوق غزة منصة دافئة تضع الإنسان في قلب التجربة، مخصصة لمشاركة الفخار
               المصنوع يدوياً والتطريز الفلسطيني وأعمال خشب الزيتون والسلال المنسوجة
